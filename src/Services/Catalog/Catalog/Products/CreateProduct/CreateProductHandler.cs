@@ -14,11 +14,10 @@ public class CreateProductCommandValidator:AbstractValidator<CreateProductComman
     }
 }
 public record CreateProductResult(Guid ProductId);
-public class CreateProductHandler (IDocumentSession session ,ILogger<CreateProductHandler> logger): ICommandHandler<CreateProductCommand, CreateProductResult>
+public class CreateProductHandler (IDocumentSession session): ICommandHandler<CreateProductCommand, CreateProductResult>
 {
     public async Task<CreateProductResult> Handle(CreateProductCommand request, CancellationToken cancellationToken)
     {
-        logger.LogInformation("Creating a new product: {Name}, {Description}, {Price}, {StockQuantity}, {Category}", request.Name, request.Description, request.Price, request.StockQuantity, request.Category);
         var product = new Product
         {   
             //Id = Guid.NewGuid(),???
