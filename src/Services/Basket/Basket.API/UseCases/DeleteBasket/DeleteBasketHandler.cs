@@ -1,4 +1,5 @@
-﻿using FluentValidation;
+﻿using Basket.API.Data;
+using FluentValidation;
 using BuildingBlocks.CQRS;
 
 namespace Basket.API.UseCases.DeleteBasket
@@ -12,11 +13,12 @@ namespace Basket.API.UseCases.DeleteBasket
         }
     }
     public record DeleteBasketResult(bool IsSuccess);
-    public class DeleteBasketHandler : ICommandHandler<DeleteBasketCommand, DeleteBasketResult>
+    public class DeleteBasketHandler(IBasketRepository repository) : ICommandHandler<DeleteBasketCommand, DeleteBasketResult>
     {
-        public Task<DeleteBasketResult> Handle(DeleteBasketCommand command, CancellationToken cancellationToken)
+        public async Task<DeleteBasketResult> Handle(DeleteBasketCommand command, CancellationToken cancellationToken)
         {
-            throw new NotImplementedException();
+            var isDeleted = await repository.DeleteBasket(command.UserName, cancellationToken);
+            return new DeleteBasketResult(isDeleted);
         }
     }
 }

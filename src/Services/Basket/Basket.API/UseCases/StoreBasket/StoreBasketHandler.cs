@@ -1,5 +1,6 @@
 ﻿using FluentValidation;
 using BuildingBlocks.CQRS;
+using Basket.API.Data;
 using Basket.API.Models;
 
 namespace Basket.API.UseCases.StoreBasket
@@ -10,15 +11,17 @@ namespace Basket.API.UseCases.StoreBasket
         public StoreBasketCommandValidator()
         {
             RuleFor(x => x.Cart).NotNull().WithMessage("Cart can not be null.");
-            RuleFor(x => x.Cart.UserName).NotEmpty().WithMessage("UserName is required.");
+            RuleFor(x => x.Cart.UserName).NotEmpty().WithMessage("UserName is required.")
+                .When(x => x.Cart is not null);
         }
     }
     public record StoreBasketResult(string UserName);
-    public class StoreBasketHandler : ICommandHandler<StoreBasketCommand, StoreBasketResult>
+    public class StoreBasketHandler(IBasketRepository repository) : ICommandHandler<StoreBasketCommand, StoreBasketResult>
     {
-        public Task<StoreBasketResult> Handle(StoreBasketCommand command, CancellationToken cancellationToken)
+        public async Task<StoreBasketResult> Handle(StoreBasketCommand command, CancellationToken cancellationToken)
         {
-            throw new NotImplementedException();
+            var basket = await repository.StoreBasket(command.Cart, cancellationToken);
+            return new StoreBasketResult(basket.UserName);
         }
     }
 }
