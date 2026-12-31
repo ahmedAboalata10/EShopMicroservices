@@ -1,0 +1,50 @@
+{
+  "info": {
+    "name": "Basket.API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5001" },
+    { "key": "userName", "value": "ahmed" }
+  ],
+  "item": [
+    {
+      "name": "Get Basket",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/basket/{{userName}}"
+      }
+    },
+    {
+      "name": "Store Basket",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cart\": {\n    \"userName\": \"{{userName}}\",\n    \"items\": [\n      {\n        \"productId\": \"5334c996-8457-4cf0-815c-ed2b77c4ff61\",\n        \"productName\": \"IPhone X\",\n        \"price\": 950.00,\n        \"quantity\": 2,\n        \"color\": \"Red\"\n      }\n    ]\n  }\n}"
+        },
+        "url": "{{baseUrl}}/basket"
+      }
+    },
+    {
+      "name": "Store Basket - Invalid (empty userName)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cart\": {\n    \"userName\": \"\",\n    \"items\": []\n  }\n}"
+        },
+        "url": "{{baseUrl}}/basket"
+      }
+    },
+    {
+      "name": "Delete Basket",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/basket/{{userName}}"
+      }
+    }
+  ]
+}

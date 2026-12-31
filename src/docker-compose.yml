@@ -1,0 +1,9 @@
+services:
+  catalogDb:
+    image: postgres
+  basketDb:
+    image: postgres
+volumes:
+  catalogDbData:
+  basketDbData:
+    

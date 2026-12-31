@@ -1,0 +1,21 @@
+services:
+  catalogDb:
+    container_name: catalogdb
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: CatalogDb
+    ports:
+      - "5432:5432"
+    volumes:
+     - catalogDbData:/var/lib/postgresql
+  basketDb:
+    container_name: basketdb
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: BasketDb
+    ports:
+      - "5433:5432"
+    volumes:
+     - basketDbData:/var/lib/postgresql
